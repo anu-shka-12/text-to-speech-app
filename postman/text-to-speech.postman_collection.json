@@ -1,0 +1,124 @@
+{
+  "info": {
+    "name": "Text-to-Speech Application API",
+    "description": "Postman collection for testing the Node.js + Express Text-to-Speech backend APIs and error handling.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "health"]
+        }
+      }
+    },
+    {
+      "name": "Get Available Voices",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/voices",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "voices"]
+        }
+      }
+    },
+    {
+      "name": "Generate Speech (English)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Hello, welcome to the Text-to-Speech application.\",\n  \"language\": \"en-US\",\n  \"voice\": \"en-US-JennyNeural\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tts",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tts"]
+        }
+      }
+    },
+    {
+      "name": "Error - Empty Text (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"   \",\n  \"language\": \"en-US\",\n  \"voice\": \"en-US-JennyNeural\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tts",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tts"]
+        }
+      }
+    },
+    {
+      "name": "Error - Unsupported Language (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Hello world\",\n  \"language\": \"ja-JP\",\n  \"voice\": \"ja-JP-NanamiNeural\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tts",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tts"]
+        }
+      }
+    },
+    {
+      "name": "Error - Invalid Voice (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"text\": \"Hello world\",\n  \"language\": \"en-US\",\n  \"voice\": \"invalid-voice-name\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/tts",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "tts"]
+        }
+      }
+    }
+  ]
+}
